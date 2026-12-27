@@ -23,7 +23,7 @@ const Feature: React.FC = () => {
             <div className='flex flex-col gap-[25px] sm:flex-row sm:justify-between'>
                 <FeatureCard type='primary' title='Human-Like Conversations' description='Built to understand and respond naturally, Neobot makes every interaction feel seamless and personal.' />
                 <FeatureCard type='secondary' title='Long-Context Support' description='With the ability to process up to 128K tokens, Neobot can handle even complex tasks and conversations.' />
-                <FeatureCard type='secondary' title='Code Assistant' description='Neobot leverages Qwen2.5-Coder`s coding expertise, providing unparalleled assistance with code generation, debugging, and optimization.' />
+                <FeatureCard type='secondary' title='Code Assistant' description='Neobot is powered by DeepSeek, making it a useful assistant for code generation, debugging, and optimization.' />
             </div>
         </div>
     </section>

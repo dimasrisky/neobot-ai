@@ -35,11 +35,11 @@
 ![screenshot](https://github.com/user-attachments/assets/6f2a220a-0454-43ad-b8a1-f980fcf170b5)
 
 ## About
-Neobot is an advanced AI chat assistant powered by Qwen2.5-Coder model. Developed using React and styled with TailwindCSS, this application provides a seamless and responsive user experience.
+Neobot is an advanced AI chat assistant powered by DeepSeek. Developed using React and styled with TailwindCSS, this application provides a seamless and responsive user experience.
 
 ## Key Features
 
-* Powered By Qwen2.5-Coder model
+* Powered By DeepSeek
 * Responsive Design
 * User-Friendly Interface
 * Voice Interaction Support
@@ -65,6 +65,9 @@ $ npm install
 $ npm run dev
 ```
 
+> **Environment**
+> Set `DEEPSEEK_API_KEY` in Vercel Environment Variables (server-side only). Do not expose it as a `VITE_` variable.
+
 > **Note**
 > If you're using Linux Bash for Windows, [see this guide](https://www.howtogeek.com/261575/how-to-run-graphical-linux-desktop-applications-from-windows-10s-bash-shell/) or use `node` from the command prompt.
 
@@ -85,4 +88,4 @@ This project uses the following resources:
 - [Node.js](https://nodejs.org/)
 - [React.js](https://react.dev/)
 - [Tailwind CSS](https://react.dev/)
-- [Qwen/Qwen2.5-Coder-32B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct)
+- [DeepSeek](https://www.deepseek.com/)

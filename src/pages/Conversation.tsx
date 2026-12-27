@@ -1,40 +1,29 @@
 import React, { useContext, useState } from "react"
 import { LogoDark, Send } from "../assets/Assets"
 import { ActiveConversation, Microphone, NewConversation } from '../components/Components'
-import { HfInference } from "@huggingface/inference"
 import { ChatContext } from "../context/Chat"
-
-const inference = new HfInference(import.meta.env.VITE_HF_ACCESS_TOKEN)
+import { sendChatMessage } from "../services/chat"
 
 const Conversation: React.FC = () => {
   const { chats, setChats, isLoading, setIsLoading } = useContext(ChatContext)
   const [ inputMessage, setInputMessage ] = useState<string>('')
 
   async function submitMessage(message: string){
+    const trimmedMessage = message.trim()
     setInputMessage('')
-    if(!message) {
-      alert('please fill the input')
+    if(!trimmedMessage) {
       return
     }
-    setChats((prev: any) => [...prev, { role: "user", content: message }])
+    setChats((prev) => [...prev, { role: "user", content: trimmedMessage }])
 
     setIsLoading(true)
     try {
-      let out: string = ''
-      const result: any = inference.chatCompletionStream({
-        model: import.meta.env.VITE_HF_MODEL,
-        messages: [...chats, { role: 'user', content: message }],
-        max_tokens: 2000,
-        temperature: 0.1
-      })
-      for await (const chunk of result){
-        out += chunk.choices[0].delta.content
-      }
-      setChats((prev: any) => [...prev, { role: 'assistant', content: out }])
-      setIsLoading(false)
+      const out = await sendChatMessage([...chats, { role: 'user', content: trimmedMessage }])
+      setChats((prev) => [...prev, { role: 'assistant', content: out || 'Maaf, Neobot belum bisa menjawab pertanyaan itu.' }])
     }catch(error){
-      setChats((prev: any) => [...prev, { role: 'user', content: error }])
-      alert('Error!')
+      const errorMessage = error instanceof Error ? error.message : 'Maaf, Neobot sedang tidak bisa merespons. Coba lagi sebentar lagi.'
+      setChats((prev) => [...prev, { role: 'assistant', content: errorMessage }])
+    } finally {
       setIsLoading(false)
     }
   }
@@ -54,7 +43,7 @@ const Conversation: React.FC = () => {
           {chats?.length > 1 ? <ActiveConversation chats={chats} /> : <NewConversation />}
 
           {/* Input Form */}
-            <form action="" className="w-full" onSubmit={(event: any) => {
+            <form action="" className="w-full" onSubmit={(event: React.FormEvent<HTMLFormElement>) => {
               event.preventDefault()
               submitMessage(inputMessage)
             }}>
